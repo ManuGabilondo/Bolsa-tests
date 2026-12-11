@@ -2,93 +2,239 @@
 <html lang="es"><head><meta charset="utf-8"><title>Tests de Estudio · Borsa A2 Análisis de datos UV</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--bg:#f5f5f0;--c:#fff;--t:#1d1d1d;--m:#666;--b:#d8d8d2;--p:#254d70;--ok:#1e7a3c;--ko:#b3261e}
-@media(prefers-color-scheme:dark){:root{--bg:#17191c;--c:#22262a;--t:#eee;--m:#aaa;--b:#3a3f45;--p:#5b94c4;--ok:#5fcf86;--ko:#ff8a80}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,sans-serif}
-main{max-width:800px;margin:0 auto;padding:28px 16px}
-.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:18px;margin:14px 0}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:3px}
-select,button{font:inherit;padding:8px 12px;border-radius:7px;border:1px solid var(--b);background:var(--c);color:var(--t)}
-button.p{background:var(--p);color:#fff;border:0;cursor:pointer}button.s{cursor:pointer}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-.o{display:block;width:100%;text-align:left;margin:7px 0;cursor:pointer}
-.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
-.o.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 16%,transparent)}
-.e{font-size:14px;margin-top:10px}.m{color:var(--m);font-size:14px}
-table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:5px 8px;border-bottom:1px solid var(--b);text-align:left}
-.bar{height:8px;border-radius:4px;background:var(--b);overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
+:root{
+  --bg:#eef1f4;--c:#ffffff;--c2:#f6f8fa;--t:#14202c;--m:#5d6b79;--b:#d5dce3;
+  --p:#1f4e79;--p2:#173b5b;--pt:#ffffff;--ok:#1b7a43;--ko:#b3261e;--warn:#b45309;
+  --sh:0 1px 2px rgba(20,32,44,.06),0 4px 14px rgba(20,32,44,.05);
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#12161a;--c:#1b2127;--c2:#222a31;--t:#e9eef2;--m:#9aa8b5;--b:#34404a;
+  --p:#6aa6d8;--p2:#8bbbe3;--pt:#0c1620;--ok:#5fcf86;--ko:#ff8a80;--warn:#f2b45c;
+  --sh:none;
+}}
+@media(prefers-color-scheme:dark){:root{--pt:#0c1620}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:30px 0 10px}
+h1{font:700 28px/1.2 "Iowan Old Style",Georgia,serif;margin:0 0 4px;letter-spacing:-.01em}
+h2{font:700 19px/1.3 "Iowan Old Style",Georgia,serif;margin:0 0 14px}
+h3{font:600 20px/1.45 "Iowan Old Style",Georgia,serif;margin:10px 0 16px}
+.m{color:var(--m);font-size:14px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:20px;margin:16px 0;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.field label{display:block;font-weight:600;font-size:13px;margin-bottom:5px;color:var(--m)}
+select,button{font:inherit;color:var(--t)}
+select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--b);background:var(--c2)}
+select:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--p) 55%,transparent);outline-offset:2px}
+button{padding:9px 16px;border-radius:8px;border:1px solid var(--b);background:var(--c);cursor:pointer;transition:background .15s,border-color .15s}
+button:hover:not(:disabled){border-color:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.p{background:var(--p);border-color:var(--p);color:var(--pt);font-weight:600}
+button.p:hover:not(:disabled){background:var(--p2);border-color:var(--p2)}
+button.g{background:transparent;color:var(--m)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.hint{font-size:13px;color:var(--m);margin-top:12px;min-height:20px}
+.hint b{color:var(--t)}
+
+/* Test */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--c2);border:1px solid var(--b);font-size:13px;color:var(--m)}
+.timer{font:600 18px/1 ui-monospace,Menlo,Consolas,monospace;padding:6px 12px;border-radius:8px;background:var(--c2);border:1px solid var(--b)}
+.timer.low{color:var(--ko);border-color:var(--ko)}
+.prog{height:6px;border-radius:3px;background:var(--b);overflow:hidden;margin:12px 0 4px}
+.prog i{display:block;height:100%;background:var(--p);transition:width .25s}
+.o{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin:9px 0;padding:12px 14px;border-radius:10px;background:var(--c2)}
+.o .k{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--m);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--m)}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--c))}
+.o.ok .k{background:var(--ok);border-color:var(--ok);color:var(--c)}
+.o.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 13%,var(--c))}
+.o.ko .k{background:var(--ko);border-color:var(--ko);color:var(--c)}
+.o.blank{background:transparent;border-style:dashed;color:var(--m);padding:9px 14px}
+.o:disabled{cursor:default;opacity:1}
+.expl{margin-top:16px;padding:14px 16px;border-left:4px solid var(--p);background:var(--c2);border-radius:0 8px 8px 0;font-size:15px}
+.expl .v{font-weight:700;margin-bottom:4px}
+.expl .v.ok{color:var(--ok)}.expl .v.ko{color:var(--ko)}
+.kbd{font-size:12px;color:var(--m);margin-top:12px}
+
+/* Resultado */
+.score{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.nota{font:700 54px/1 "Iowan Old Style",Georgia,serif}
+.nota.ok{color:var(--ok)}.nota.ko{color:var(--ko)}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{padding:8px 14px;border-radius:10px;background:var(--c2);border:1px solid var(--b);text-align:center;min-width:86px}
+.kpi b{display:block;font-size:22px}
+.rev{padding:14px 0;border-top:1px solid var(--b)}
+.rev:first-of-type{border-top:0}
+
+/* Estadísticas */
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tr{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--b);font-size:14px}
+.bar{height:10px;border-radius:5px;background:var(--b);overflow:hidden}
+.bar i{display:block;height:100%}
+.tr .n{color:var(--m);white-space:nowrap}
+@media(max-width:560px){.tr{grid-template-columns:1fr auto}.tr .bar{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body><main>
-<h1>Tests de Estudio</h1>
-<p id="info" class="m">Cargando banco…</p>
-<div class="card"><h2>Nuevo test</h2><div class="row">
-<div><label for="modo">Modo</label><select id="modo"><option value="g">General</option><option value="f">Repaso de falladas</option></select></div>
-<div><label for="tema">Tema</label><select id="tema"></select></div>
-<div><label for="n">Preguntas</label><select id="n"><option>10</option><option>20</option><option>25</option><option>50</option></select></div>
-<button class="p" id="go">Empezar</button><button class="p" id="sim">Simulacro 50/60</button><button class="s" id="clr">Borrar estadísticas</button></div></div>
-<div id="quiz"></div>
-<div class="card"><h2>Estadísticas de este navegador</h2><div id="st"></div></div>
+
+<header class="top">
+  <h1>Tests de estudio</h1>
+  <p id="info" class="m">Cargando banco…</p>
+</header>
+
+<section class="card" id="setup">
+  <h2>Nuevo test</h2>
+  <div class="grid">
+    <div class="field"><label for="modo">Modo</label>
+      <select id="modo"><option value="g">General</option><option value="f">Repaso de falladas</option></select></div>
+    <div class="field"><label for="tema">Tema</label><select id="tema"></select></div>
+    <div class="field"><label for="n">Número de preguntas</label><select id="n"></select></div>
+  </div>
+  <div class="hint" id="hint"></div>
+  <div class="actions">
+    <button class="p" id="go">Empezar test</button>
+    <button class="p" id="sim">Simulacro (50 preguntas · 60 min)</button>
+    <button class="g" id="clr">Borrar estadísticas</button>
+  </div>
+</section>
+
+<div id="quiz" aria-live="polite"></div>
+
+<section class="card">
+  <h2>Estadísticas de este navegador</h2>
+  <div id="st"></div>
+</section>
+
 </main>
 <script>
 const NOMBRES={1:"SAIQ y calidad",2:"DOCENTIA",3:"Protección de datos",4:"Bases de datos y Access",5:"SQL",6:"Programación",7:"Estadística descriptiva",8:"Análisis multivariante",9:"Encuestas: fiabilidad y validez",10:"LimeSurvey",11:"Estatutos UV"};
+const MAXQ=50, OPCIONES=[10,20,25,50], SIM_N=50, SIM_SEG=3600;
 const $=i=>document.getElementById(i);
 const ld=()=>{try{return Object.assign({a:0,c:0,t:{},w:[]},JSON.parse(localStorage.getItem('stats')))}catch(e){return{a:0,c:0,t:{},w:[]}}};
 const sv=s=>{try{localStorage.setItem('stats',JSON.stringify(s))}catch(e){}};
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-let B=[],Q=[],cur=0,ans=[],sim=false,timer=null;
+let B=[],Q=[],cur=0,ans=[],sim=false,timer=null,rest=0,answered=false,active=false;
 
 fetch('banco_preguntas.json').then(r=>r.json()).then(d=>{B=d.map((q,i)=>({...q,id:i}));init()})
  .catch(()=>{$('info').textContent='No se pudo cargar banco_preguntas.json. Abre la web desde GitHub Pages o un servidor local, no con doble clic.'});
 
+/* Preguntas disponibles según tema y modo */
+function pool(){
+ const t=+$('tema').value,s=ld();
+ let p=B.filter(q=>!t||q.tema==t);
+ if($('modo').value=='f')p=p.filter(q=>s.w.includes(q.id));
+ return p;
+}
+/* El selector de nº de preguntas nunca ofrece más de las que hay */
+function updN(){
+ const total=pool().length, av=Math.min(total,MAXQ), sel=$('n'), prev=+sel.value;
+ const opts=OPCIONES.filter(x=>x<=av);
+ if(av>0&&!opts.includes(av))opts.push(av);
+ opts.sort((a,b)=>a-b);
+ sel.innerHTML=opts.map(x=>`<option value="${x}">${x}${x==total?' (todas)':''}</option>`).join('');
+ if(opts.includes(prev))sel.value=prev;
+ else sel.value=opts.filter(x=>x<=prev).pop()||opts[0]||'';
+ sel.disabled=!opts.length;
+ $('go').disabled=!opts.length;
+ const f=$('modo').value=='f';
+ $('hint').innerHTML=!total
+   ?(f?'No tienes preguntas falladas en esta selección.':'No hay preguntas en esta selección.')
+   :`Preguntas disponibles${f?' para repasar':''}: <b>${total}</b>`+(total>MAXQ?` · máximo por test: <b>${MAXQ}</b>`:'');
+}
 function init(){
  const temas=[...new Set(B.map(q=>q.tema))].sort((a,b)=>a-b);
  $('tema').innerHTML='<option value="0">Todos los temas ('+B.length+')</option>'+temas.map(t=>`<option value="${t}">Tema ${t}: ${NOMBRES[t]||''} (${B.filter(q=>q.tema==t).length})</option>`).join('');
- $('info').textContent=`${B.length} preguntas cargadas · ${temas.length} temas · Simulacro: activo.`;
- stats();
+ $('info').textContent=`${B.length} preguntas · ${temas.length} temas`;
+ $('sim').disabled=B.length<SIM_N;
+ if(B.length<SIM_N)$('sim').title='El banco tiene menos de '+SIM_N+' preguntas';
+ $('n').value='';updN();stats();
 }
+function color(p){return p>=70?'var(--ok)':p>=50?'var(--warn)':'var(--ko)'}
 function stats(){
  const s=ld();
- let h=`<p>Intentos: <b>${s.a}</b> · Aciertos: <b>${s.c}</b> · Fallos: <b>${s.a-s.c}</b> · Precisión: <b>${s.a?(s.c/s.a*100).toFixed(1)+'%':'—'}</b> · Falladas pendientes: <b>${s.w.length}</b></p>`;
+ let h=`<div class="sum">
+  <div class="kpi"><b>${s.a}</b>intentos</div>
+  <div class="kpi"><b style="color:var(--ok)">${s.c}</b>aciertos</div>
+  <div class="kpi"><b style="color:var(--ko)">${s.a-s.c}</b>fallos</div>
+  <div class="kpi"><b>${s.a?(s.c/s.a*100).toFixed(1)+'%':'—'}</b>precisión</div>
+  <div class="kpi"><b>${s.w.length}</b>falladas pendientes</div></div>`;
  const ts=Object.keys(s.t).sort((a,b)=>a-b);
- if(ts.length)h+='<table><tr><th>Tema</th><th>Aciertos</th><th></th></tr>'+ts.map(t=>{const[a,c]=s.t[t],p=Math.round(c/a*100);return`<tr><td>${t}. ${NOMBRES[t]||''}</td><td>${c}/${a} (${p}%)</td><td style="width:30%"><div class="bar"><i style="width:${p}%"></i></div></td></tr>`}).join('')+'</table>';
+ h+=ts.length?ts.map(t=>{const[a,c]=s.t[t],p=a?Math.round(c/a*100):0;
+  return`<div class="tr"><span>${t}. ${NOMBRES[t]||''}</span><div class="bar"><i style="width:${p}%;background:${color(p)}"></i></div><span class="n">${c}/${a} · ${p}%</span></div>`}).join('')
+  :'<p class="m">Aún no hay datos. Haz un test y aquí verás tu progreso por tema.</p>';
  $('st').innerHTML=h;
+ if(B.length)updN();
 }
 function start(isSim){
  clearInterval(timer);
- const t=+$('tema').value,modo=$('modo').value,s=ld();
- let p=B.filter(q=>isSim||!t||q.tema==t);
- if(!isSim&&modo=='f')p=p.filter(q=>s.w.includes(q.id));
+ let p=isSim?B:pool();
  if(!p.length){$('quiz').innerHTML='<div class="card">No hay preguntas para esa selección.</div>';return}
- Q=shuf(p).slice(0,isSim?50:+$('n').value);sim=isSim;cur=0;ans=[];
- if(isSim){let rest=3600;timer=setInterval(()=>{rest--;const el=$('tm');if(el)el.textContent=Math.floor(rest/60)+':'+String(rest%60).padStart(2,'0');if(rest<=0){clearInterval(timer);end()}},1000)}
+ const n=isSim?Math.min(SIM_N,p.length):Math.min(+$('n').value||MAXQ,p.length,MAXQ);
+ Q=shuf(p).slice(0,n);sim=isSim;cur=0;ans=[];active=true;
+ if(isSim){rest=SIM_SEG;timer=setInterval(()=>{rest--;tick();if(rest<=0){clearInterval(timer);end()}},1000)}
  show();
+ $('quiz').scrollIntoView({block:'start'});
+}
+function tick(){
+ const el=$('tm');if(!el)return;
+ el.textContent=Math.floor(rest/60)+':'+String(rest%60).padStart(2,'0');
+ el.classList.toggle('low',rest<=300);
 }
 function show(){
  if(cur>=Q.length)return end();
- const q=Q[cur];
- $('quiz').innerHTML=`<div class="card"><div class="m">Pregunta ${cur+1}/${Q.length} · Tema ${q.tema}${sim?' · <span id="tm"></span>':''}</div><h3>${q.pregunta}</h3>`+
- Object.entries(q.opciones).map(([k,v])=>`<button class="o s" data-k="${k}"><b>${k})</b> ${v}</button>`).join('')+
- `<button class="o s" data-k="" style="color:var(--m)">Dejar en blanco</button><div class="e" id="ex"></div></div>`;
+ const q=Q[cur];answered=false;
+ $('quiz').innerHTML=`<div class="card">
+  <div class="qhead"><span class="tag">Tema ${q.tema}: ${NOMBRES[q.tema]||''}</span>
+   <span class="m">Pregunta ${cur+1} de ${Q.length}</span>${sim?'<span class="timer" id="tm"></span>':''}</div>
+  <div class="prog"><i style="width:${cur/Q.length*100}%"></i></div>
+  <h3>${q.pregunta}</h3>`+
+  Object.entries(q.opciones).map(([k,v])=>`<button class="o" data-k="${k}"><span class="k">${k.toUpperCase()}</span><span>${v}</span></button>`).join('')+
+  `<button class="o blank" data-k="">Dejar en blanco</button>
+  <div id="ex"></div>
+  <div class="actions"><button class="g" id="quit">Abandonar test</button></div>
+  <div class="kbd">Teclado: A–D para responder · Intro o → para continuar</div></div>`;
  document.querySelectorAll('.o').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+ $('quit').onclick=()=>{if(sim&&!confirm('¿Abandonar el simulacro? Se perderá el progreso.'))return;clearInterval(timer);active=false;$('quiz').innerHTML='';};
+ if(sim)tick();
 }
 function pick(k){
- const q=Q[cur];ans[cur]=k;
+ if(answered)return;
+ const q=Q[cur];ans[cur]=k;answered=true;
  if(k){const s=ld(),t=s.t[q.tema]||[0,0];s.a++;t[0]++;
   if(k==q.correcta){s.c++;t[1]++;s.w=s.w.filter(x=>x!=q.id)}else if(!s.w.includes(q.id))s.w.push(q.id);
   s.t[q.tema]=t;sv(s);stats()}
  if(sim){cur++;return show()}
  document.querySelectorAll('.o').forEach(b=>{b.disabled=true;if(b.dataset.k==q.correcta)b.classList.add('ok');else if(b.dataset.k==k)b.classList.add('ko')});
- $('ex').innerHTML=`<b>Correcta: ${q.correcta})</b> ${q.explicacion}<p><button class="p" id="nx">${cur+1<Q.length?'Siguiente':'Ver resultado'}</button></p>`;
- $('nx').onclick=()=>{cur++;show()};
+ const bien=k==q.correcta;
+ $('ex').innerHTML=`<div class="expl"><div class="v ${k?(bien?'ok':'ko'):''}">${k?(bien?'Correcto':'Incorrecto'):'En blanco'} · Respuesta: ${q.correcta.toUpperCase()}</div>${q.explicacion}</div>
+  <div class="actions"><button class="p" id="nx">${cur+1<Q.length?'Siguiente':'Ver resultado'}</button></div>`;
+ $('nx').onclick=next;$('nx').focus();
 }
+function next(){cur++;show()}
 function end(){
- clearInterval(timer);
+ clearInterval(timer);active=false;
  let A=0,E=0;Q.forEach((q,i)=>{if(ans[i]){ans[i]==q.correcta?A++:E++}});
- const nota=((A-E/3)/Q.length*10).toFixed(3),bl=Q.length-A-E;
- let h=`<div class="card"><h2>Resultado</h2><p>Aciertos <b>${A}</b> · Errores <b>${E}</b> · En blanco <b>${bl}</b></p><p>Nota (penalización de 1/3): <b>${nota}</b> / 10 · ${nota>=5?'Aprobado':'Suspenso'} (mínimo 5)</p></div>`;
- if(sim){const f=Q.filter((q,i)=>ans[i]&&ans[i]!=q.correcta);
-  if(f.length)h+='<div class="card"><h3>Revisión de errores</h3>'+f.map(q=>`<p><b>${q.pregunta}</b><br>Tu respuesta: ${ans[Q.indexOf(q)]}) · Correcta: ${q.correcta}) ${q.opciones[q.correcta]}<br><span class="e">${q.explicacion}</span></p>`).join('')+'</div>'}
+ const nota=((A-E/3)/Q.length*10),bl=Q.length-A-E,ok=nota>=5;
+ const f=Q.map((q,i)=>[q,ans[i]]).filter(([q,a])=>a&&a!=q.correcta);
+ let h=`<div class="card"><h2>Resultado</h2><div class="score">
+  <div><div class="nota ${ok?'ok':'ko'}">${nota.toFixed(2)}</div><div class="m">sobre 10 · ${ok?'Aprobado':'Suspenso'} (mínimo 5)</div></div>
+  <div class="kpis"><div class="kpi"><b style="color:var(--ok)">${A}</b>aciertos</div><div class="kpi"><b style="color:var(--ko)">${E}</b>errores</div><div class="kpi"><b>${bl}</b>en blanco</div></div></div>
+  <p class="m">Cada error resta 1/3 de acierto.</p>
+  <div class="actions"><button class="p" id="again">Repetir con otras preguntas</button><button class="g" id="back">Volver al inicio</button></div></div>`;
+ if(f.length)h+='<div class="card"><h2>Revisión de errores</h2>'+f.map(([q,a])=>`<div class="rev"><b>${q.pregunta}</b><p class="m" style="margin:6px 0">Tu respuesta: ${a.toUpperCase()}) ${q.opciones[a]}<br>Correcta: ${q.correcta.toUpperCase()}) ${q.opciones[q.correcta]}</p><div class="expl">${q.explicacion}</div></div>`).join('')+'</div>';
  $('quiz').innerHTML=h;
+ $('again').onclick=()=>start(sim);
+ $('back').onclick=()=>{$('quiz').innerHTML='';$('setup').scrollIntoView()};
+ $('quiz').scrollIntoView({block:'start'});
 }
+document.addEventListener('keydown',e=>{
+ if(!active||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key.toLowerCase();
+ if(!answered){const b=document.querySelector(`.o[data-k="${k}"]`);if(b&&k){e.preventDefault();pick(k)}}
+ else if(!sim&&(k=='enter'||k=='arrowright')&&$('nx')){e.preventDefault();next()}
+});
+$('tema').onchange=updN;$('modo').onchange=updN;
 $('go').onclick=()=>start(false);$('sim').onclick=()=>start(true);
 $('clr').onclick=()=>{if(confirm('¿Borrar todas las estadísticas?')){try{localStorage.removeItem('stats')}catch(e){}stats()}};
 </script></body></html>
